@@ -1,0 +1,7 @@
+*
+!.gitignore
+!openapi.json
+!prompts/
+!prompts/**
+!test/
+!test/**
