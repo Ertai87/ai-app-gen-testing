@@ -1,10 +1,7 @@
 import { Module } from "@nestjs/common";
-import { dynamoDBDocumentClientProvider } from "./config/config.js";
-import { UserController } from "./controller/user.controller.js";
-import { UserService } from "./service/user.service.js";
+import { UserModule } from "./modules/user/user.module.js";
 
 @Module({
-  controllers: [UserController],
-  providers: [dynamoDBDocumentClientProvider, UserService],
+  imports: [UserModule],
 })
 export class AppModule {}

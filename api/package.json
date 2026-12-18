@@ -10,8 +10,7 @@
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"tsconfig.json\" \"package.json\" \"jest.config.cjs\" \"../server-app/openapi.json\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"tsconfig.json\" \"package.json\" \"jest.config.cjs\" \"../server-app/openapi.json\"",
     "test": "npm run build && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config jest.config.cjs",
-    "seed": "npm run build && node dist/src/seed-users.js",
-    "start": "terraform -chdir=terraform init && terraform -chdir=terraform apply && npm run build && node dist/src/seed-users.js && node dist/src/index.js",
+    "start": "terraform -chdir=terraform init && terraform -chdir=terraform apply && npm run build && node dist/src/index.js",
     "takedown": "terraform -chdir=terraform init && terraform -chdir=terraform destroy"
   },
   "dependencies": {

@@ -5,3 +5,4 @@
 !prompts/**
 !test/
 !test/**
+!package.json

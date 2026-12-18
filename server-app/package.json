@@ -1,0 +1,28 @@
+{
+  "name": "server-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean:ignored": "node -e \"const { readdirSync, rmSync } = require('node:fs'); const { spawnSync } = require('node:child_process'); for (const { name } of readdirSync('.', { withFileTypes: true })) { const result = spawnSync('git', ['check-ignore', '--no-index', '--quiet', '--', name], { stdio: 'ignore' }); if (result.error) throw result.error; if (result.status === 0) rmSync(name, { recursive: true, force: true }); else if (result.status !== 1) throw new Error('git check-ignore failed: ' + name); }\"",
+    "start": "npm run build && node dist/src/index.js",
+    "test": "npm run build && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.15.0",
+    "jest": "^30.2.0",
+    "typescript": "^5.8.3"
+  }
+}

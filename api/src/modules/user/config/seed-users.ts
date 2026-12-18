@@ -1,17 +1,16 @@
-import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, PutCommand } from "@aws-sdk/lib-dynamodb";
-import { createSeedUsers } from "./seed-data.js";
+import { getAwsRegion } from "../../../config/config.js";
+import { createSeedUsers } from "../seed-data.js";
 
 const tableName = "User";
-const region = process.env.AWS_REGION || "us-east-2";
-const client = DynamoDBDocumentClient.from(new DynamoDBClient({ region }));
 
 function delay(milliseconds: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, milliseconds));
 }
 
-async function seedUsers() {
+export async function seedUsers(client: DynamoDBDocumentClient): Promise<void> {
   const users = createSeedUsers();
+  const region = getAwsRegion();
 
   console.log(
     `Seeding ${users.length} users into the ${tableName} table in ${region}...`,
@@ -35,8 +34,3 @@ async function seedUsers() {
     `Seeded ${users.length} users into the ${tableName} table in ${region}.`,
   );
 }
-
-seedUsers().catch((error: unknown) => {
-  console.error(`Failed to seed the ${tableName} table:`, error);
-  process.exitCode = 1;
-});

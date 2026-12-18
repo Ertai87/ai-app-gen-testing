@@ -1,5 +1,5 @@
 import { describe, expect, it } from "@jest/globals";
-import { createSeedUsers } from "../src/seed-data.js";
+import { createSeedUsers } from "../../../src/modules/user/seed-data.js";
 
 describe("createSeedUsers", () => {
   it("creates 50 users with all database fields populated", () => {

@@ -1,4 +1,5 @@
 import { randomInt, randomUUID } from "node:crypto";
+import type { User } from "./dto/user.dto.js";
 
 const firstNames = [
   "Avery",
@@ -71,12 +72,6 @@ const cities = [
   "Canton",
   "Lima",
 ];
-
-export type User = {
-  account_id: string;
-  name: string;
-  address: string;
-};
 
 function choose(values: readonly string[]): string {
   return values[randomInt(values.length)];

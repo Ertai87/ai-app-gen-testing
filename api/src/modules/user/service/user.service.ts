@@ -1,11 +1,19 @@
+import { randomUUID } from "node:crypto";
 import {
   DynamoDBDocumentClient,
   GetCommand,
+  PutCommand,
   ScanCommand,
   type ScanCommandInput,
 } from "@aws-sdk/lib-dynamodb";
-import { Inject, Injectable, NotFoundException } from "@nestjs/common";
-import type { User } from "../seed-data.js";
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from "@nestjs/common";
+import type { CreateUserDto } from "../dto/create-user.dto.js";
+import { User } from "../dto/user.dto.js";
 
 @Injectable()
 export class UserService {
@@ -29,7 +37,7 @@ export class UserService {
       );
 
       for (const item of response.Items ?? []) {
-        users.push(this.toUser(item));
+        users.push(User.toUser(item));
       }
 
       lastEvaluatedKey = response.LastEvaluatedKey;
@@ -52,25 +60,33 @@ export class UserService {
       );
     }
 
-    return this.toUser(response.Item);
+    return User.toUser(response.Item);
   }
 
-  private toUser(item: Record<string, unknown>): User {
-    const { account_id, name, address } = item;
-
+  async createUser(user: CreateUserDto): Promise<User> {
     if (
-      typeof account_id !== "string" ||
-      account_id.trim().length === 0 ||
-      typeof name !== "string" ||
-      name.trim().length === 0 ||
-      typeof address !== "string" ||
-      address.trim().length === 0
+      !user ||
+      typeof user.name !== "string" ||
+      user.name.trim().length === 0 ||
+      typeof user.address !== "string" ||
+      user.address.trim().length === 0
     ) {
-      throw new Error(
-        "DynamoDB returned a User item with missing or invalid fields.",
-      );
+      throw new BadRequestException("Name and address are required.");
     }
 
-    return { account_id, name, address };
+    const newUser: User = {
+      account_id: randomUUID(),
+      name: user.name,
+      address: user.address,
+    };
+
+    await this.client.send(
+      new PutCommand({
+        TableName: this.tableName,
+        Item: newUser,
+      }),
+    );
+
+    return newUser;
   }
 }

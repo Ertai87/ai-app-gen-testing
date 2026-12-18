@@ -1,5 +1,6 @@
-import { Controller, Get, Inject, Param } from "@nestjs/common";
-import type { User } from "../seed-data.js";
+import { Body, Controller, Get, Inject, Param, Post } from "@nestjs/common";
+import type { CreateUserDto } from "../dto/create-user.dto.js";
+import { User } from "../dto/user.dto.js";
 import { UserService } from "../service/user.service.js";
 
 @Controller("user")
@@ -8,7 +9,7 @@ export class UserController {
     @Inject(UserService)
     private readonly userService: Pick<
       UserService,
-      "getUsers" | "getUserByAccountId"
+      "getUsers" | "getUserByAccountId" | "createUser"
     >,
   ) {}
 
@@ -20,5 +21,10 @@ export class UserController {
   @Get("get/:accountId")
   getUserByAccountId(@Param("accountId") accountId: string): Promise<User> {
     return this.userService.getUserByAccountId(accountId);
+  }
+
+  @Post("create")
+  createUser(@Body() user: CreateUserDto): Promise<User> {
+    return this.userService.createUser(user);
   }
 }

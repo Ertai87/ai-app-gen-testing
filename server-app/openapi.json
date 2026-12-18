@@ -78,10 +78,66 @@
           }
         }
       }
+    },
+    "/user/create": {
+      "post": {
+        "operationId": "createUser",
+        "summary": "Create a user",
+        "description": "Creates a user with a generated account ID.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateUserRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "User created successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The name and address are required.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BadRequestError"
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "CreateUserRequest": {
+        "type": "object",
+        "required": ["name", "address"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
       "User": {
         "type": "object",
         "required": ["account_id", "name", "address"],
@@ -98,6 +154,23 @@
           }
         },
         "additionalProperties": false
+      },
+      "BadRequestError": {
+        "type": "object",
+        "required": ["statusCode", "message", "error"],
+        "properties": {
+          "statusCode": {
+            "type": "integer",
+            "const": 400
+          },
+          "message": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string",
+            "const": "Bad Request"
+          }
+        }
       },
       "NotFoundError": {
         "type": "object",
